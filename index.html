@@ -183,7 +183,8 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
  <div id="mForm" class="f">
   <p class="small" style="margin:6px 0 0">Isi sekali sahaja. Telefon ini akan ingat anda.</p>
   <label for="iN">Nama penuh</label><input id="iN" autocomplete="name">
-  <label for="iP">No. pelatih</label><input id="iP" autocapitalize="characters">
+  <label for="iP">No. ID pelatih</label><input id="iP" autocapitalize="characters">
+  <label for="iE">Email</label><input id="iE" type="email" autocomplete="email" inputmode="email" placeholder="contoh: nama@gmail.com">
   <label for="iK">Kursus</label><select id="iK"><option>PCG</option><option>PPL</option><option>RTF</option><option>SB</option><option>Lain-lain</option></select>
   <button class="btn pri" id="bRek" type="button" onclick="hantar()">Rekod &amp; baca</button>
  </div>
@@ -253,16 +254,16 @@ window.go=function(v,s){cur=v;sub=s||'';var kat=!!SECT[v];if(kat&&SECT[v].noAll&
 var openId=null;
 function show(mode,b){openId=b.id;$('#mTag').textContent=LBL[b.bahagian]?'Helaian Penerangan · '+lb(b.bahagian):b.bahagian;$('#mT').textContent=b.tajuk;$('#mMsg').textContent='';
  $('#mForm').hidden=mode!=='form';$('#mGo').hidden=mode!=='go';$('#mQr').hidden=mode!=='qr';$('#ov').classList.add('show');
- if(mode==='form'&&me){$('#iN').value=me.n;$('#iP').value=me.p;$('#iK').value=me.k}
+ if(mode==='form'&&me){$('#iN').value=me.n;$('#iP').value=me.p;$('#iE').value=me.e||'';$('#iK').value=me.k}
  if(mode==='go'){var u=link(b.pautan);$('#mWho').textContent='Direkod atas nama '+me.n+' ('+me.p+').';$('#aGo').hidden=!u;$('#aGo').href=u||'#';$('#mRak').hidden=!!u}
  if(mode==='qr'){var t=URL+'?id='+encodeURIComponent(b.id);mkQR($('#qrBox'),t,220);$('#qrU').textContent=t}}
 window.tutup=function(){$('#ov').classList.remove('show')};
 window.tukar=function(){var b=byId(openId);show('form',b)};
-function rekod(b,ok){var q='?api=rekod&id='+encodeURIComponent(b.id)+'&n='+encodeURIComponent(me.n)+'&p='+encodeURIComponent(me.p)+'&k='+encodeURIComponent(me.k);fetch(API+q,{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);(ok||function(){})()}).catch(function(e){$('#mMsg').textContent=(e&&e.message)||'Gagal merekod. Cuba lagi.';var x=$('#bRek');x.disabled=false;x.textContent='Rekod & baca'})}
-window.hantar=function(){var n=$('#iN').value.trim(),p=$('#iP').value.trim(),k=$('#iK').value;if(!n||!p){$('#mMsg').textContent='Sila isi nama dan no. pelatih.';return}
- me={n:n,p:p.toUpperCase(),k:k};try{localStorage.setItem('gmkl_me',JSON.stringify(me))}catch(e){}
+function rekod(b,ok){var q='?api=rekod&id='+encodeURIComponent(b.id)+'&n='+encodeURIComponent(me.n)+'&p='+encodeURIComponent(me.p)+'&k='+encodeURIComponent(me.k)+'&e='+encodeURIComponent(me.e||'');fetch(API+q,{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);(ok||function(){})()}).catch(function(e){$('#mMsg').textContent=(e&&e.message)||'Gagal merekod. Cuba lagi.';var x=$('#bRek');x.disabled=false;x.textContent='Rekod & baca'})}
+window.hantar=function(){var n=$('#iN').value.trim(),p=$('#iP').value.trim(),em=$('#iE').value.trim().toLowerCase(),k=$('#iK').value;if(!n||!p){$('#mMsg').textContent='Sila isi nama dan no. ID pelatih.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('#mMsg').textContent='Sila isi email yang sah.';return}
+ me={n:n,p:p.toUpperCase(),e:em,k:k};try{localStorage.setItem('gmkl_me',JSON.stringify(me))}catch(e){}
  var b=byId(openId),x=$('#bRek');x.disabled=true;x.textContent='Merekod…';rekod(b,function(){x.disabled=false;x.textContent='Rekod & baca';show('go',b)})};
-function baca(id){var b=byId(id);if(!b)return;if(!me){show('form',b);return}show('go',b);rekod(b)}
+function baca(id){var b=byId(id);if(!b)return;if(!me||!me.e){show('form',b);return}show('go',b);rekod(b)}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-baca],[data-qr],[data-go],[data-sub],#nav button');if(!t)return;
  if(t.dataset.baca)baca(t.dataset.baca);else if(t.dataset.qr)show('qr',byId(t.dataset.qr));
  else if(t.dataset.go){var g=t.dataset.go;if(g.indexOf('WIM ')===0)go('wim',g);else go(g)}
