@@ -99,7 +99,7 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
 <div class="bar"><div class="wrap">
  <div class="brand" onclick="go('utama')"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1f2a6b"/><rect x="7" y="9" width="12" height="22" rx="2" fill="#fff"/><rect x="21" y="9" width="12" height="22" rx="2" fill="#fff"/><path d="M20 6v28" stroke="#f4c430" stroke-width="2.5"/><path d="M9 26c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#d62839" stroke-width="2" stroke-dasharray="3 2"/></svg><div><b>GMKL i-LIB</b><span>GIATMARA Kuala Lumpur · Kluster Fabrik</span></div></div>
  <nav class="menu" id="nav">
-  <button data-v="utama">Utama</button><button data-v="ebook">E-Book</button><button data-v="wim">WIM</button><button data-v="modul">Modul TVET</button><button data-v="nilai">Nilai Teras</button><button data-v="nota">Nota</button><button data-v="kp">Kertas Projek Pelatih</button><button data-v="poster">Poster QR</button>
+  <button data-v="utama">Utama</button><button data-v="ebook">E-Book</button><button data-v="wim">Nota Kursus</button><button data-v="modul">Modul TVET</button><button data-v="nilai">Nilai Teras</button><button data-v="nota">Nota</button><button data-v="kp">Kertas Projek Pelatih</button><button data-v="poster">Poster QR</button>
  </nav>
 </div></div>
 
@@ -196,7 +196,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var ALL=DATA.items, KP=DATA.kp, URL=location.origin+location.pathname;
 var SECT={
  ebook:{t:'E-Book',l:'Buku dan kajian jahitan dalam Bahasa Melayu dan English.',b:['E-Book','Kajian','Rak fizikal']},
- wim:{t:'WIM',l:'Work Instruction Manual (WIM): langkah kerja amali.',b:['WIM PCG','WIM PPL','WIM RTF','WIM SB'],subs:['WIM PCG','WIM PPL','WIM RTF','WIM SB']},
+ wim:{t:'Nota Kursus',l:'Nota kursus dan Work Instruction Manual (WIM) mengikut kursus: PCG, PPL, RTF dan SB.',b:['WIM PCG','WIM PPL','WIM RTF','WIM SB'],subs:['WIM PCG','WIM PPL','WIM RTF','WIM SB']},
  modul:{t:'Modul TVET',l:'Modul pembelajaran TVET Kluster Fabrik.',b:['Modul TVET']},
  nilai:{t:'Nilai Teras',l:'Bahan nilai teras, etika kerja dan sahsiah pelatih GIATMARA.',b:['Nilai Teras']},
  nota:{t:'Nota',l:'Nota kelas dan lembaran kerja daripada tenaga pengajar.',b:['Nota']}};
@@ -231,7 +231,7 @@ window.go=function(v,s){cur=v;sub=s||'';var kat=!!SECT[v];
  $('#hero').hidden=v!=='utama';$('#v-utama').hidden=v!=='utama';$('#v-kat').hidden=!kat;$('#v-kp').hidden=v!=='kp';$('#v-poster').hidden=v!=='poster';
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
  if(kat){var S=SECT[v];$('#kT').textContent=sub||S.t;$('#kL').textContent=S.l;var sb=$('#subs');sb.hidden=!S.subs;
-  if(S.subs)sb.innerHTML=S.subs.map(function(x){return '<button type="button" data-sub="'+x+'" class="'+(sub===x?'on':'')+'">'+x+'</button>'}).join('')+'<button type="button" data-sub="" class="'+(!sub?'on':'')+'">Semua WIM</button>';
+  if(S.subs)sb.innerHTML=S.subs.map(function(x){return '<button type="button" data-sub="'+x+'" class="'+(sub===x?'on':'')+'">'+x+'</button>'}).join('')+'<button type="button" data-sub="" class="'+(!sub?'on':'')+'">Semua Nota Kursus</button>';
   renderKat()}
  if(v==='kp')renderKp();if(v==='poster')renderPoster();if(v==='utama')tiles();window.scrollTo(0,0)};
 var openId=null;
