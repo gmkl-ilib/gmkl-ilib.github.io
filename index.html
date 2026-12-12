@@ -198,7 +198,7 @@ var SECT={
  ebook:{t:'E-Book',l:'Buku dan kajian jahitan dalam Bahasa Melayu dan English.',b:['E-Book','Kajian','Rak fizikal']},
  wim:{t:'Nota Kursus',l:'Helaian Penerangan mengikut kursus Kluster Fabrik GIATMARA Kuala Lumpur.',b:['WIM PCG','WIM PPL','WIM RTF','WIM SB'],subs:['WIM PCG','WIM PPL','WIM RTF','WIM SB']},
  modul:{t:'Modul TVET',l:'Modul pembelajaran TVET Kluster Fabrik.',b:['Modul TVET']},
- nilai:{t:'Nota Nilai Teras',l:'Bahan nilai teras, etika kerja dan sahsiah pelatih GIATMARA.',b:['Nilai Teras']},
+ nilai:{t:'Nota Nilai Teras',l:'Helaian Penerangan Nilai Teras GIATMARA: PUJI dan Keusahawanan.',b:['Nilai Teras'],subs:['PUJI','USAHAWAN'],byK:1,all:'Semua Nilai Teras'},
  nota:{t:'Nota',l:'Nota kelas dan lembaran kerja daripada tenaga pengajar.',b:['Nota']}};
 var LBL={'WIM PCG':'Rekaan Pakaian dan Fesyen (PCG1201)','WIM PPL':'Jahitan Pakaian Lelaki (PPL1101)','WIM RTF':'Rekabentuk dan Teknologi Fesyen (1201)','WIM SB':'Sulaman Kreatif (SSK0301)'};
 var SHORT={'WIM PCG':'Helaian Penerangan','WIM PPL':'Helaian Penerangan','WIM RTF':'Helaian Penerangan','WIM SB':'Helaian Penerangan'};
@@ -221,8 +221,8 @@ function tiles(){var T=[['ebook','E-Book','Buku & kajian BM / EN','#1f2a6b',['E-
  var picks=['EN01','BM01','EN02','EN04','BM05','EN06'].map(byId).filter(Boolean);$('#gPick').innerHTML=picks.map(card).join('')}
 var cats=[];ALL.forEach(function(b){if(b.kategori&&cats.indexOf(b.kategori)<0)cats.push(b.kategori)});
 $('#fC').innerHTML='<option value="">Semua kategori</option>'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
-function renderKat(){var S=SECT[cur];var bs=sub?[sub]:S.b;var q=$('#q').value.trim().toLowerCase(),L=$('#fL').value,C=$('#fC').value;
- var list=ALL.filter(function(b){return bs.indexOf(b.bahagian)>-1&&(!L||b.bahasa===L)&&(!C||b.kategori===C)&&(!q||[b.tajuk,b.penulis,b.desc,b.kategori].join(' ').toLowerCase().indexOf(q)>-1)});
+function renderKat(){var S=SECT[cur];var bs=(sub&&!S.byK)?[sub]:S.b;var sk=S.byK?sub:'';var q=$('#q').value.trim().toLowerCase(),L=$('#fL').value,C=$('#fC').value;
+ var list=ALL.filter(function(b){return bs.indexOf(b.bahagian)>-1&&(!sk||b.kategori===sk)&&(!L||b.bahasa===L)&&(!C||b.kategori===C)&&(!q||[b.tajuk,b.penulis,b.desc,b.kategori].join(' ').toLowerCase().indexOf(q)>-1)});
  var any=ALL.some(function(b){return bs.indexOf(b.bahagian)>-1});
  $('#gB').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+(any?'Tiada bahan sepadan. Cuba kata kunci lain.':'Belum ada bahan '+esc(sub?lb(sub):S.t)+'. Tenaga pengajar akan memuat naiknya di sini.')+'</div>'}
 function renderKp(){$('#lK').innerHTML=KP.length?KP.map(function(b){return row(b,1)}).join(''):'<div class="empty">Belum ada kertas projek pelatih dimuat naik.</div>';
@@ -234,7 +234,7 @@ window.go=function(v,s){cur=v;sub=s||'';var kat=!!SECT[v];
  $('#hero').hidden=v!=='utama';$('#v-utama').hidden=v!=='utama';$('#v-kat').hidden=!kat;$('#v-kp').hidden=v!=='kp';$('#v-poster').hidden=v!=='poster';
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
  if(kat){var S=SECT[v];$('#kT').textContent=sub?lb(sub):S.t;$('#kL').textContent=S.l;var sb=$('#subs');sb.hidden=!S.subs;
-  if(S.subs)sb.innerHTML=S.subs.map(function(x){return '<button type="button" data-sub="'+x+'" class="'+(sub===x?'on':'')+'">'+esc(lb(x))+'</button>'}).join('')+'<button type="button" data-sub="" class="'+(!sub?'on':'')+'">Semua Kursus</button>';
+  if(S.subs)sb.innerHTML=S.subs.map(function(x){return '<button type="button" data-sub="'+x+'" class="'+(sub===x?'on':'')+'">'+esc(lb(x))+'</button>'}).join('')+'<button type="button" data-sub="" class="'+(!sub?'on':'')+'">'+(S.all||'Semua Kursus')+'</button>';
   renderKat()}
  if(v==='kp')renderKp();if(v==='poster')renderPoster();if(v==='utama')tiles();window.scrollTo(0,0)};
 var openId=null;
@@ -253,7 +253,7 @@ function baca(id){var b=byId(id);if(!b)return;if(!me){show('form',b);return}show
 document.addEventListener('click',function(e){var t=e.target.closest('[data-baca],[data-qr],[data-go],[data-sub],#nav button');if(!t)return;
  if(t.dataset.baca)baca(t.dataset.baca);else if(t.dataset.qr)show('qr',byId(t.dataset.qr));
  else if(t.dataset.go){var g=t.dataset.go;if(g.indexOf('WIM ')===0)go('wim',g);else go(g)}
- else if(t.dataset.sub!==undefined&&t.closest('#subs'))go('wim',t.dataset.sub);else if(t.dataset.v)go(t.dataset.v)});
+ else if(t.dataset.sub!==undefined&&t.closest('#subs'))go(cur,t.dataset.sub);else if(t.dataset.v)go(t.dataset.v)});
 $('#ov').addEventListener('click',function(e){if(e.target.id==='ov')tutup()});
 ['q','fL','fC'].forEach(function(i){$('#'+i).addEventListener('input',renderKat)});
 $('#hs').addEventListener('submit',function(e){e.preventDefault();$('#q').value=$('#hq').value;go('ebook')});
