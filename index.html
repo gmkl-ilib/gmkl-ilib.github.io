@@ -34,6 +34,9 @@ h2{font:400 clamp(24px,3vw,32px)/1.1 "Archivo Black",Arial,sans-serif;margin:0 0
 .hero h1{font:400 clamp(36px,6vw,64px)/1 "Archivo Black",sans-serif;margin:0 0 14px}
 .hero h1 em{font-style:normal;color:var(--tape)}
 .hero p{font-size:17px;color:#d7dbf7;max-width:52ch;margin:0 0 22px}
+.hero .tagl{font:400 clamp(18px,2.2vw,24px)/1.2 "Archivo Black",sans-serif;color:var(--tape);margin:0 0 12px}
+.alu{background:#fff;border:1px solid var(--line);border-left:6px solid var(--tape);border-radius:16px;padding:clamp(18px,3vw,30px);margin-bottom:40px}
+.alu p{margin:0 0 12px;max-width:80ch}.alu .mot{font:400 18px/1.3 "Archivo Black",sans-serif;color:var(--red);margin:16px 0 4px}.alu .ttd{font-weight:700;margin:0}
 .hs{display:flex;gap:8px;background:#fff;border-radius:99px;padding:6px;max-width:520px}
 .hs input{flex:1;border:0;background:transparent;padding:0 14px;color:#141a3d;min-height:44px}.hs input:focus{outline:none}
 .hstats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}.hstats b{display:block;font:400 30px/1 "Archivo Black",sans-serif;color:var(--tape)}.hstats span{font-size:13px;color:#cfd4f5}
@@ -105,9 +108,10 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
 
 <section class="hero" id="hero"><div class="wrap">
  <div>
-  <span class="kick">GMKL i-LIB · perpustakaan digital jahitan</span>
-  <h1>Belajar menjahit, <em>di mana sahaja</em></h1>
-  <p>Cari dan baca buku, modul, nota serta kertas projek pelatih terdahulu dalam Bahasa Melayu dan English. Imbas kod QR, terus baca.</p>
+  <span class="kick">GIATMARA Kuala Lumpur · The Fashion Academy</span>
+  <h1>Selamat Datang ke <em>GMKL I-LIB</em></h1>
+  <p class="tagl">Your Gateway to Fashion Knowledge</p>
+  <p>Perpustakaan digital GIATMARA Kuala Lumpur. Akses sumber ilmu dan bahan rujukan pada bila-bila masa, di mana sahaja.</p>
   <form class="hs" id="hs" target="_self"><input id="hq" type="search" placeholder="Cari: pola, baju kurung, mesin jahit…" aria-label="Cari bahan"><button class="btn pri" type="submit">Cari</button></form>
   <div class="hstats"><div><b id="sB">0</b><span>bahan bacaan</span></div><div><b id="sK">0</b><span>kertas projek &amp; tesis</span></div><div><b>2</b><span>bahasa: BM &amp; EN</span></div></div>
  </div>
@@ -129,6 +133,15 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
 
 <main><div class="wrap">
  <section id="v-utama">
+  <div class="alu">
+   <h2>Selamat Datang ke GMKL I-LIB</h2>
+   <p>GMKL I-LIB merupakan platform perpustakaan digital GIATMARA Kuala Lumpur – The Fashion Academy yang dibangunkan bagi memudahkan pelatih mengakses pelbagai sumber ilmu dan bahan rujukan secara digital, pada bila-bila masa dan di mana sahaja.</p>
+   <p>Inisiatif ini bertujuan memupuk budaya membaca, menggalakkan pembelajaran kendiri serta memperluas pengetahuan dan kemahiran pelatih dalam bidang fesyen, teknologi dan keusahawanan.</p>
+   <p>Setiap pelatih diwajibkan memasukkan nama dan nombor ID pelatih sebelum mengakses bahan bacaan. Aktiviti pembacaan akan direkodkan bagi tujuan pemantauan, penilaian dan pembangunan budaya ilmu dalam kalangan pelatih GMKL.</p>
+   <p>Manfaatkan kemudahan ini untuk meningkatkan pengetahuan, meneroka idea baharu dan mengembangkan potensi diri.</p>
+   <p class="mot">Baca. Teroka. Inovasi. Cipta.</p>
+   <p class="ttd">Pengurusan GIATMARA Kuala Lumpur</p>
+  </div>
   <h2>Pilih bahagian</h2><p class="lead">Setiap jenis bahan ada raknya sendiri.</p>
   <div class="tiles" id="tiles"></div>
   <div class="sechead"><div><h2>Bacaan pilihan</h2><p class="lead" style="margin:0">Bahan asas yang berguna untuk pelatih baru.</p></div><button class="btn" onclick="go('ebook')">Lihat semua e-book</button></div>
