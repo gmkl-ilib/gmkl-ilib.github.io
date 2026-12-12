@@ -196,12 +196,12 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var ALL=DATA.items, KP=DATA.kp, URL=location.origin+location.pathname;
 var SECT={
  ebook:{t:'E-Book',l:'Buku dan kajian jahitan dalam Bahasa Melayu dan English.',b:['E-Book','Kajian','Rak fizikal']},
- wim:{t:'Nota Kursus',l:'Nota Penerangan mengikut kursus Kluster Fabrik GIATMARA Kuala Lumpur.',b:['WIM PCG','WIM PPL','WIM RTF','WIM SB'],subs:['WIM PCG','WIM PPL','WIM RTF','WIM SB']},
+ wim:{t:'Nota Kursus',l:'Helaian Penerangan mengikut kursus Kluster Fabrik GIATMARA Kuala Lumpur.',b:['WIM PCG','WIM PPL','WIM RTF','WIM SB'],subs:['WIM PCG','WIM PPL','WIM RTF','WIM SB']},
  modul:{t:'Modul TVET',l:'Modul pembelajaran TVET Kluster Fabrik.',b:['Modul TVET']},
  nilai:{t:'Nota Nilai Teras',l:'Bahan nilai teras, etika kerja dan sahsiah pelatih GIATMARA.',b:['Nilai Teras']},
  nota:{t:'Nota',l:'Nota kelas dan lembaran kerja daripada tenaga pengajar.',b:['Nota']}};
 var LBL={'WIM PCG':'Rekaan Pakaian dan Fesyen (PCG1201)','WIM PPL':'Jahitan Pakaian Lelaki (PPL1101)','WIM RTF':'Rekabentuk dan Teknologi Fesyen (1201)','WIM SB':'Sulaman Kreatif (SSK0301)'};
-var SHORT={'WIM PCG':'PCG1201','WIM PPL':'PPL1101','WIM RTF':'RTF 1201','WIM SB':'SSK0301'};
+var SHORT={'WIM PCG':'Helaian Penerangan','WIM PPL':'Helaian Penerangan','WIM RTF':'Helaian Penerangan','WIM SB':'Helaian Penerangan'};
 function lb(x){return LBL[x]||x}function sh(x){return SHORT[x]||x}
 var COL={'E-Book':'#1f2a6b','Kajian':'#2e6f8e','Rak fizikal':'#8a5a1f','Tesis IPT':'#d62839','WIM PCG':'#2e6f8e','WIM PPL':'#5a3e8e','WIM RTF':'#0f6e74','WIM SB':'#8e3e5a','Modul TVET':'#3b3f4a','Nilai Teras':'#b8860b','Nota':'#1d7a5a'};
 var cur='utama',sub='',me=null;
@@ -210,11 +210,11 @@ function byId(id){id=String(id).toLowerCase();return ALL.concat(KP).filter(funct
 function link(u){return /^https?:\/\//.test(u||'')?u:''}
 function card(b){var bg=COL[b.bahagian]||'#1f2a6b';
  return '<article class="card"><div class="cover" style="background:linear-gradient(135deg,'+bg+','+bg+'cc)"><span class="ty">'+esc(sh(b.bahagian))+'</span><span class="lg">'+(b.bahasa==='EN'?'EN':'BM')+'</span><div class="ct">'+esc(b.tajuk)+'</div></div>'+
- '<div class="body"><div class="meta">'+esc(b.penulis)+(b.tahun?' · '+esc(b.tahun):'')+'</div>'+(b.kategori?'<div><span class="tag">'+esc(b.kategori)+'</span></div>':'')+'<p>'+esc(b.desc)+'</p>'+
+ '<div class="body"><div class="meta">'+esc(LBL[b.bahagian]?lb(b.bahagian):b.penulis)+(b.tahun?' · '+esc(b.tahun):'')+'</div>'+(b.kategori?'<div><span class="tag">'+esc(b.kategori)+'</span></div>':'')+'<p>'+esc(b.desc)+'</p>'+
  '<div class="acts"><button class="btn pri" type="button" data-baca="'+esc(b.id)+'">'+(b.bahagian==='Rak fizikal'?'Rekod pinjaman':'Baca')+'</button><button class="btn" type="button" data-qr="'+esc(b.id)+'">Kod QR</button></div></div></article>'}
 function row(b,gm){return '<div class="row'+(gm?' gm':'')+'"><div><span class="tag">'+esc(b.kategori||b.bahagian)+'</span> '+(b.tahun?'<span class="tag">'+esc(b.tahun)+'</span>':'')+'</div><h3>'+esc(b.tajuk)+'</h3><div class="meta">'+esc(b.penulis)+'</div>'+(b.desc?'<p style="margin:0;font-size:15px">'+esc(b.desc)+'</p>':'')+'<div class="acts"><button class="btn pri" type="button" data-baca="'+esc(b.id)+'">Baca</button><button class="btn" type="button" data-qr="'+esc(b.id)+'">Kod QR</button></div></div>'}
 var ICON='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z" fill="none" stroke="#fff" stroke-width="2"/></svg>';
-function tiles(){var T=[['ebook','E-Book','Buku & kajian BM / EN','#1f2a6b',['E-Book','Kajian','Rak fizikal']],['WIM PCG','Rekaan Pakaian dan Fesyen','Nota Penerangan PCG1201','#2e6f8e',['WIM PCG']],['WIM PPL','Jahitan Pakaian Lelaki','Nota Penerangan PPL1101','#5a3e8e',['WIM PPL']],['WIM RTF','Rekabentuk dan Teknologi Fesyen','Nota Penerangan 1201','#0f6e74',['WIM RTF']],['WIM SB','Sulaman Kreatif','Nota Penerangan SSK0301','#8e3e5a',['WIM SB']],['nilai','Nota Nilai Teras','Etika & sahsiah','#b8860b',['Nilai Teras']],['kp','Bank Kertas Kerja Projek','Pelatih terdahulu','#d62839',null]];
+function tiles(){var T=[['ebook','E-Book','Buku & kajian BM / EN','#1f2a6b',['E-Book','Kajian','Rak fizikal']],['WIM PCG','Rekaan Pakaian dan Fesyen','Helaian Penerangan','#2e6f8e',['WIM PCG']],['WIM PPL','Jahitan Pakaian Lelaki','Helaian Penerangan','#5a3e8e',['WIM PPL']],['WIM RTF','Rekabentuk dan Teknologi Fesyen','Helaian Penerangan','#0f6e74',['WIM RTF']],['WIM SB','Sulaman Kreatif','Helaian Penerangan','#8e3e5a',['WIM SB']],['nilai','Nota Nilai Teras','Etika & sahsiah','#b8860b',['Nilai Teras']],['kp','Bank Kertas Kerja Projek','Pelatih terdahulu','#d62839',null]];
  $('#tiles').innerHTML=T.map(function(t){var n=t[4]?ALL.filter(function(b){return t[4].indexOf(b.bahagian)>-1}).length:KP.length+ALL.filter(function(b){return b.bahagian==='Tesis IPT'}).length;
   return '<button class="tile" type="button" data-go="'+t[0]+'"><i>'+n+'</i><div class="ic" style="background:'+t[3]+'">'+ICON+'</div><b>'+t[1]+'</b><span>'+t[2]+'</span></button>'}).join('');
  $('#sB').textContent=ALL.filter(function(b){return b.bahagian!=='Tesis IPT'}).length;$('#sK').textContent=KP.length+ALL.filter(function(b){return b.bahagian==='Tesis IPT'}).length;
@@ -228,7 +228,7 @@ function renderKat(){var S=SECT[cur];var bs=sub?[sub]:S.b;var q=$('#q').value.tr
 function renderKp(){$('#lK').innerHTML=KP.length?KP.map(function(b){return row(b,1)}).join(''):'<div class="empty">Belum ada kertas projek pelatih dimuat naik.</div>';
  $('#lT').innerHTML=ALL.filter(function(b){return b.bahagian==='Tesis IPT'}).map(function(b){return row(b)}).join('')}
 function mkQR(el,t,s){el.innerHTML='';if(!window.QRCode){el.textContent='QR tidak dapat dimuatkan';return}new QRCode(el,{text:t,width:s,height:s,colorDark:'#141a3d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
-function renderPoster(){var it=ALL.concat(KP);$('#pG').innerHTML=it.map(function(b,i){return '<div class="pc"><div class="q" id="pq'+i+'"></div><b>['+esc(sh(b.bahagian))+']</b> '+esc(b.tajuk)+'</div>'}).join('');
+function renderPoster(){var it=ALL.concat(KP);$('#pG').innerHTML=it.map(function(b,i){return '<div class="pc"><div class="q" id="pq'+i+'"></div><b>['+esc(lb(b.bahagian))+']</b> '+esc(b.tajuk)+'</div>'}).join('');
  it.forEach(function(b,i){mkQR(document.getElementById('pq'+i),URL+'?id='+encodeURIComponent(b.id),130)});mkQR($('#qMain'),URL,150)}
 window.go=function(v,s){cur=v;sub=s||'';var kat=!!SECT[v];
  $('#hero').hidden=v!=='utama';$('#v-utama').hidden=v!=='utama';$('#v-kat').hidden=!kat;$('#v-kp').hidden=v!=='kp';$('#v-poster').hidden=v!=='poster';
@@ -238,7 +238,7 @@ window.go=function(v,s){cur=v;sub=s||'';var kat=!!SECT[v];
   renderKat()}
  if(v==='kp')renderKp();if(v==='poster')renderPoster();if(v==='utama')tiles();window.scrollTo(0,0)};
 var openId=null;
-function show(mode,b){openId=b.id;$('#mTag').textContent=LBL[b.bahagian]?'Nota Penerangan · '+lb(b.bahagian):b.bahagian;$('#mT').textContent=b.tajuk;$('#mMsg').textContent='';
+function show(mode,b){openId=b.id;$('#mTag').textContent=LBL[b.bahagian]?'Helaian Penerangan · '+lb(b.bahagian):b.bahagian;$('#mT').textContent=b.tajuk;$('#mMsg').textContent='';
  $('#mForm').hidden=mode!=='form';$('#mGo').hidden=mode!=='go';$('#mQr').hidden=mode!=='qr';$('#ov').classList.add('show');
  if(mode==='form'&&me){$('#iN').value=me.n;$('#iP').value=me.p;$('#iK').value=me.k}
  if(mode==='go'){var u=link(b.pautan);$('#mWho').textContent='Direkod atas nama '+me.n+' ('+me.p+').';$('#aGo').hidden=!u;$('#aGo').href=u||'#';$('#mRak').hidden=!!u}
