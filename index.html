@@ -103,6 +103,14 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
 .md h3{margin:6px 0 4px;font-size:19px;line-height:1.3}
 .f label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
 .md .btn{width:100%;margin-top:14px}
+.rd{position:fixed;inset:0;z-index:70;background:#0c1033;display:flex;flex-direction:column}
+.rd[hidden]{display:none}
+.rdh{display:flex;align-items:center;gap:8px;padding:8px 10px;color:#fff;background:var(--deep)}
+.rdh b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdh .tm{font-size:13px;opacity:.85;white-space:nowrap}
+.rdh .btn{min-height:38px;padding:0 14px;font-size:14px}
+.rd iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:600px){.rdh .tm{display:none}.rdh .btn.nt{display:none}}
 .msg{color:var(--red);font-size:14px;min-height:18px;margin-top:8px}
 .ok{background:#e8f6ee;color:#16683b;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
 #qrBox{display:flex;justify-content:center;background:#fff;padding:12px;margin:10px 0}
@@ -218,6 +226,11 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
  <button class="btn" type="button" onclick="tutup()">Tutup</button>
 </div></div>
 
+<div class="rd" id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdT">
+ <div class="rdh"><b id="rdT"></b><span class="tm" id="rdM"></span><a class="btn nt" id="rdNew" href="#" target="_blank" rel="noopener">Buka tab baru</a><button class="btn pri" type="button" onclick="rdTutup()">Tutup</button></div>
+ <iframe id="rdF" title="Bahan bacaan" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div>
+
 <div id="load" style="position:fixed;inset:0;background:#f5f6fb;display:grid;place-items:center;z-index:99;font:600 16px Archivo,Arial,sans-serif;color:#1f2a6b">Memuatkan GMKL i-LIB…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -282,6 +295,31 @@ function rekod(b,ok){var q='?api=rekod&id='+encodeURIComponent(b.id)+'&n='+encod
 window.hantar=function(){var n=$('#iN').value.trim(),p=$('#iP').value.trim(),em=$('#iE').value.trim().toLowerCase(),k=$('#iK').value;if(!n||!p){$('#mMsg').textContent='Sila isi nama dan no. ID pelatih.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('#mMsg').textContent='Sila isi email yang sah.';return}
  me={n:n,p:p.toUpperCase(),e:em,k:k};try{localStorage.setItem('gmkl_me',JSON.stringify(me))}catch(e){}
  var b=byId(openId),x=$('#bRek');x.disabled=true;x.textContent='Merekod…';rekod(b,function(){x.disabled=false;x.textContent='Rekod & baca';show('go',b)})};
+/* ---- Paparan bacaan + kiraan minit ---- */
+function embed(u){var m;if(!u)return '';
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+ if(m=u.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/))return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+ if(m=u.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/))return 'https://docs.google.com/'+m[1]+'/d/'+m[2]+'/preview';
+ return ''}
+var R=null,rdTick=null,MAXMIN=120;
+function rdMs(){return R?R.ms+(R.t0?Date.now()-R.t0:0):0}
+function rdJeda(){if(R&&R.t0){R.ms+=Date.now()-R.t0;R.t0=null}}
+function rdSambung(){if(R&&!R.t0&&document.visibilityState==='visible')R.t0=Date.now()}
+function rdHantar(){if(!R||!me)return;var ms=rdMs();if(ms<5000||ms===R.sent)return;R.sent=ms;
+ var min=Math.min(MAXMIN,Math.round(ms/6000)/10);
+ var q='?api=masa&id='+encodeURIComponent(R.b.id)+'&p='+encodeURIComponent(me.p)+'&m='+min;
+ try{fetch(API+q,{credentials:'omit',mode:'no-cors',keepalive:true})}catch(e){}}
+function rdPapar(){var m=Math.floor(rdMs()/60000);$('#rdM').textContent='Masa membaca: '+(m<1?'< 1':m)+' min'}
+function rdBuka(b,u,asal){R={b:b,ms:0,t0:Date.now(),sent:0};$('#rdT').textContent=b.tajuk;$('#rdNew').href=asal;$('#rdF').src=u;
+ $('#rd').hidden=false;$('#ov').classList.remove('show');document.body.style.overflow='hidden';rdPapar();rdTick=setInterval(rdPapar,15000);
+ try{history.pushState({rd:1},'')}catch(e){}}
+function rdTamat(){rdJeda();rdHantar();R=null;clearInterval(rdTick);$('#rd').hidden=true;$('#rdF').src='about:blank';document.body.style.overflow=''}
+window.rdTutup=function(){if(history.state&&history.state.rd)history.back();else rdTamat()};
+window.addEventListener('popstate',function(){if(R)rdTamat()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){rdJeda();rdHantar()}else rdSambung()});
+window.addEventListener('pagehide',function(){rdJeda();rdHantar()});
+document.addEventListener('keydown',function(e){if(R&&e.key==='Escape')rdTutup()});
+$('#aGo').addEventListener('click',function(e){var b=byId(openId),u=b&&link(b.pautan),v=embed(u);if(!v)return;e.preventDefault();rdBuka(b,v,u)});
 function baca(id){var b=byId(id);if(!b)return;if(!me||!me.e){show('form',b);return}show('go',b);rekod(b)}
 var ARK=null,ak=0,li=0;
 function th(id,w){return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w}
