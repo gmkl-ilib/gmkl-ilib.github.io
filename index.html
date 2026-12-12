@@ -99,7 +99,7 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
 <div class="bar"><div class="wrap">
  <div class="brand" onclick="go('utama')"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1f2a6b"/><rect x="7" y="9" width="12" height="22" rx="2" fill="#fff"/><rect x="21" y="9" width="12" height="22" rx="2" fill="#fff"/><path d="M20 6v28" stroke="#f4c430" stroke-width="2.5"/><path d="M9 26c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="#d62839" stroke-width="2" stroke-dasharray="3 2"/></svg><div><b>GMKL i-LIB</b><span>GIATMARA Kuala Lumpur · Kluster Fabrik</span></div></div>
  <nav class="menu" id="nav">
-  <button data-v="utama">Utama</button><button data-v="ebook">E-Book</button><button data-v="wim">Nota Kursus</button><button data-v="modul">Modul TVET</button><button data-v="nilai">Nilai Teras</button><button data-v="nota">Nota</button><button data-v="kp">Kertas Projek Pelatih</button><button data-v="poster">Poster QR</button>
+  <button data-v="utama">Utama</button><button data-v="ebook">E-Book</button><button data-v="wim">Nota Kursus</button><button data-v="nilai">Nota Nilai Teras</button><button data-v="kp">Bank Kertas Kerja Projek</button><button data-v="poster">Poster QR</button>
  </nav>
 </div></div>
 
@@ -150,7 +150,7 @@ footer{background:var(--deep);color:#cfd4f5;padding:28px 0;font-size:14px}footer
 
  <section id="v-kp" hidden>
   <div class="two">
-   <div><h2>Kertas Projek Pelatih</h2><p class="lead">Kertas projek pelatih GIATMARA KL sesi terdahulu.</p><div class="list" id="lK"></div></div>
+   <div><h2>Bank Kertas Kerja Projek</h2><p class="lead">Kertas kerja projek pelatih GIATMARA KL sesi terdahulu.</p><div class="list" id="lK"></div></div>
    <div><h2>Tesis IPT berkaitan jahitan</h2><p class="lead">Rujukan universiti tempatan untuk contoh format dan idea tajuk.</p><div class="list" id="lT"></div></div>
   </div>
  </section>
@@ -198,7 +198,7 @@ var SECT={
  ebook:{t:'E-Book',l:'Buku dan kajian jahitan dalam Bahasa Melayu dan English.',b:['E-Book','Kajian','Rak fizikal']},
  wim:{t:'Nota Kursus',l:'Nota Penerangan mengikut kursus Kluster Fabrik GIATMARA Kuala Lumpur.',b:['WIM PCG','WIM PPL','WIM RTF','WIM SB'],subs:['WIM PCG','WIM PPL','WIM RTF','WIM SB']},
  modul:{t:'Modul TVET',l:'Modul pembelajaran TVET Kluster Fabrik.',b:['Modul TVET']},
- nilai:{t:'Nilai Teras',l:'Bahan nilai teras, etika kerja dan sahsiah pelatih GIATMARA.',b:['Nilai Teras']},
+ nilai:{t:'Nota Nilai Teras',l:'Bahan nilai teras, etika kerja dan sahsiah pelatih GIATMARA.',b:['Nilai Teras']},
  nota:{t:'Nota',l:'Nota kelas dan lembaran kerja daripada tenaga pengajar.',b:['Nota']}};
 var LBL={'WIM PCG':'Rekaan Pakaian dan Fesyen (PCG1201)','WIM PPL':'Jahitan Pakaian Lelaki (PPL1101)','WIM RTF':'Rekabentuk dan Teknologi Fesyen (1201)','WIM SB':'Sulaman Kreatif (SSK0301)'};
 var SHORT={'WIM PCG':'PCG1201','WIM PPL':'PPL1101','WIM RTF':'RTF 1201','WIM SB':'SSK0301'};
@@ -214,7 +214,7 @@ function card(b){var bg=COL[b.bahagian]||'#1f2a6b';
  '<div class="acts"><button class="btn pri" type="button" data-baca="'+esc(b.id)+'">'+(b.bahagian==='Rak fizikal'?'Rekod pinjaman':'Baca')+'</button><button class="btn" type="button" data-qr="'+esc(b.id)+'">Kod QR</button></div></div></article>'}
 function row(b,gm){return '<div class="row'+(gm?' gm':'')+'"><div><span class="tag">'+esc(b.kategori||b.bahagian)+'</span> '+(b.tahun?'<span class="tag">'+esc(b.tahun)+'</span>':'')+'</div><h3>'+esc(b.tajuk)+'</h3><div class="meta">'+esc(b.penulis)+'</div>'+(b.desc?'<p style="margin:0;font-size:15px">'+esc(b.desc)+'</p>':'')+'<div class="acts"><button class="btn pri" type="button" data-baca="'+esc(b.id)+'">Baca</button><button class="btn" type="button" data-qr="'+esc(b.id)+'">Kod QR</button></div></div>'}
 var ICON='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z" fill="none" stroke="#fff" stroke-width="2"/></svg>';
-function tiles(){var T=[['ebook','E-Book','Buku & kajian BM / EN','#1f2a6b',['E-Book','Kajian','Rak fizikal']],['WIM PCG','Rekaan Pakaian dan Fesyen','Nota Penerangan PCG1201','#2e6f8e',['WIM PCG']],['WIM PPL','Jahitan Pakaian Lelaki','Nota Penerangan PPL1101','#5a3e8e',['WIM PPL']],['WIM RTF','Rekabentuk dan Teknologi Fesyen','Nota Penerangan 1201','#0f6e74',['WIM RTF']],['WIM SB','Sulaman Kreatif','Nota Penerangan SSK0301','#8e3e5a',['WIM SB']],['modul','Modul TVET','Modul kursus fabrik','#3b3f4a',['Modul TVET']],['nilai','Nilai Teras','Etika & sahsiah','#b8860b',['Nilai Teras']],['nota','Nota','Nota pengajar','#1d7a5a',['Nota']],['kp','Kertas Projek','Pelatih terdahulu','#d62839',null]];
+function tiles(){var T=[['ebook','E-Book','Buku & kajian BM / EN','#1f2a6b',['E-Book','Kajian','Rak fizikal']],['WIM PCG','Rekaan Pakaian dan Fesyen','Nota Penerangan PCG1201','#2e6f8e',['WIM PCG']],['WIM PPL','Jahitan Pakaian Lelaki','Nota Penerangan PPL1101','#5a3e8e',['WIM PPL']],['WIM RTF','Rekabentuk dan Teknologi Fesyen','Nota Penerangan 1201','#0f6e74',['WIM RTF']],['WIM SB','Sulaman Kreatif','Nota Penerangan SSK0301','#8e3e5a',['WIM SB']],['nilai','Nota Nilai Teras','Etika & sahsiah','#b8860b',['Nilai Teras']],['kp','Bank Kertas Kerja Projek','Pelatih terdahulu','#d62839',null]];
  $('#tiles').innerHTML=T.map(function(t){var n=t[4]?ALL.filter(function(b){return t[4].indexOf(b.bahagian)>-1}).length:KP.length+ALL.filter(function(b){return b.bahagian==='Tesis IPT'}).length;
   return '<button class="tile" type="button" data-go="'+t[0]+'"><i>'+n+'</i><div class="ic" style="background:'+t[3]+'">'+ICON+'</div><b>'+t[1]+'</b><span>'+t[2]+'</span></button>'}).join('');
  $('#sB').textContent=ALL.filter(function(b){return b.bahagian!=='Tesis IPT'}).length;$('#sK').textContent=KP.length+ALL.filter(function(b){return b.bahagian==='Tesis IPT'}).length;
