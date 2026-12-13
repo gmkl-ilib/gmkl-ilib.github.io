@@ -346,6 +346,8 @@ $('#hs').addEventListener('submit',function(e){e.preventDefault();$('#q').value=
 go('utama');
 DATA.deep=(location.search.match(/[?&]id=([^&]+)/)||[])[1];if(DATA.deep)DATA.deep=decodeURIComponent(DATA.deep);
 if(DATA.deep){var d=byId(DATA.deep);if(d){if(d.bahagian==='Kertas Projek Pelatih'||d.bahagian==='Tesis IPT')go('kp');else if(d.bahagian.indexOf('WIM')===0)go('wim',d.bahagian);else{var k='ebook';for(var s in SECT)if(SECT[s].b.indexOf(d.bahagian)>-1)k=s;go(k)}baca(d.id)}}
+/* ?kursus=PCG|PPL|RTF|SB : buka terus Nota Kursus (kod QR bengkel) */
+var kq=((location.search.match(/[?&]kursus=([^&]+)/)||[])[1]||'').toUpperCase();if(!DATA.deep&&SECT.wim.subs.indexOf('WIM '+kq)>-1)go('wim','WIM '+kq);
 }
 </script>
 </body></html>
